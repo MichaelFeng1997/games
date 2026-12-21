@@ -1,0 +1,187 @@
+/* 装裱：素绢的墙、绫、隔水、惊燕、天杆地轴、扇框扇柄、册页。
+   裱料是织物与木头，不随昼夜变色（它在画的外面）；画心里的题字跟着画走（--ui-ink：白天墨，夜里银/金）。
+   位置、大小都由 mount.ts 每次排版时按像素写进来。 */
+
+.lb-mount {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lb-mount > div { position: absolute; }
+
+/* 画框以外：素绢。世界在画外化成留白——不是全遮，隐约还透一点 */
+.lb-mount-wall {
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgb(112 92 62 / 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(112 92 62 / 0.028) 0 1px, transparent 1px 3px),
+    radial-gradient(60% 50% at 18% 78%, rgb(190 166 122 / 0.16), transparent 70%),
+    radial-gradient(40% 35% at 86% 20%, rgb(196 174 130 / 0.12), transparent 70%),
+    radial-gradient(120% 95% at 50% 46%, rgb(233 222 192 / 0.95), rgb(222 207 170 / 0.96) 62%, rgb(206 188 148 / 0.97));
+}
+
+/* 绫：淡青灰，织着暗暗的菱纹 */
+.lb-mount-ling {
+  inset: 0;
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, rgb(70 80 64 / 0.035) 0 1px, transparent 1px 2px),
+    linear-gradient(180deg, rgb(198 203 184), rgb(206 210 192) 40%, rgb(200 204 186));
+}
+
+/* 隔水：画心上下两道深一点的绫（手卷：天杆旁的一段） */
+.lb-mount-gs {
+  display: none;
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg, rgb(176 168 138), rgb(184 176 146) 50%, rgb(172 164 134));
+  box-shadow: inset 0 1px 0 rgb(60 48 34 / 0.35), inset 0 -1px 0 rgb(60 48 34 / 0.35);
+}
+.lb-mount-hanging .lb-mount-gs,
+.lb-mount-handscroll .lb-mount-gs-top { display: block; }
+.lb-mount-handscroll .lb-mount-gs { box-shadow: inset 1px 0 0 rgb(60 48 34 / 0.35), inset -1px 0 0 rgb(60 48 34 / 0.35); }
+
+/* 局条：画心四周一道细的深线 */
+.lb-mount-line {
+  box-shadow: 0 0 0 1.5px rgb(64 50 36 / 0.82), 0 0 0 3px rgb(222 214 190 / 0.5);
+}
+.lb-mount-fan .lb-mount-line {
+  box-shadow: 0 0 0 2px rgb(92 64 40 / 0.9), 0 0 0 0.45vh rgb(150 112 70 / 0.55), inset 0 0 0 1px rgb(60 42 26 / 0.35);
+}
+
+/* 惊燕：天头上垂下的两条 */
+.lb-mount-jy {
+  display: none;
+  background: linear-gradient(90deg, rgb(168 160 130), rgb(186 178 148) 50%, rgb(166 158 128));
+  box-shadow: inset 1px 0 0 rgb(60 48 34 / 0.3), inset -1px 0 0 rgb(60 48 34 / 0.3);
+}
+.lb-mount-hanging .lb-mount-jy { display: block; }
+
+/* 木：天杆、地轴、手卷的天杆 */
+.lb-mount-rod {
+  display: none;
+  border-radius: 0.5vh;
+  background: linear-gradient(180deg, rgb(62 40 26), rgb(120 82 52) 35%, rgb(150 108 72) 48%, rgb(92 60 38) 78%, rgb(52 34 22));
+  box-shadow: 0 0.3vh 0.6vh rgb(40 26 14 / 0.3);
+}
+.lb-mount-hanging .lb-mount-rod-top,
+.lb-mount-hanging .lb-mount-rod-bot,
+.lb-mount-handscroll .lb-mount-rod-r { display: block; }
+.lb-mount-rod-r { background: linear-gradient(90deg, rgb(62 40 26), rgb(120 82 52) 35%, rgb(150 108 72) 48%, rgb(92 60 38) 78%, rgb(52 34 22)); }
+/* 地轴两头的轴头 */
+.lb-mount-rod-bot::before,
+.lb-mount-rod-bot::after {
+  content: '';
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  width: 4.2%;
+  min-width: 6px;
+  border-radius: 0.5vh;
+  background: linear-gradient(180deg, rgb(120 106 86), rgb(214 204 184) 42%, rgb(110 96 76));
+}
+.lb-mount-rod-bot::before { left: -2%; }
+.lb-mount-rod-bot::after { right: -2%; }
+
+/* 手卷：左边还卷着的那一卷（绢卷成筒：几道深浅） */
+.lb-mount-roll {
+  display: none;
+  border-radius: 0.6vh;
+  background:
+    repeating-linear-gradient(90deg, rgb(60 48 36 / 0.1) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, rgb(146 124 90), rgb(206 190 152) 18%, rgb(232 219 186) 36%, rgb(222 207 172) 55%, rgb(190 170 132) 78%, rgb(132 110 78));
+  box-shadow: inset 1.5px 0 0 rgb(40 32 26 / 0.7), inset -1.5px 0 0 rgb(40 32 26 / 0.7), 0 0.4vh 0.8vh rgb(40 26 14 / 0.25);
+}
+.lb-mount-handscroll .lb-mount-roll { display: block; }
+
+/* 团扇：扇柄（竹，一节一节） */
+.lb-mount-handle {
+  display: none;
+  border-radius: 0.5vh 0.5vh 0.3vh 0.3vh;
+  background:
+    linear-gradient(180deg, transparent 0 38%, rgb(70 46 26 / 0.55) 38% 39%, transparent 39% 72%, rgb(70 46 26 / 0.5) 72% 73%, transparent 73%),
+    linear-gradient(90deg, rgb(92 62 36), rgb(150 108 66) 40%, rgb(176 132 84) 52%, rgb(110 74 44));
+  box-shadow: 0 0.3vh 0.6vh rgb(40 26 14 / 0.25);
+}
+.lb-mount-fan .lb-mount-handle { display: block; }
+
+/* 册页：两页纸，中间一道折缝 */
+.lb-mount-leaf, .lb-mount-fold { display: none; }
+.lb-mount-album .lb-mount-leaf,
+.lb-mount-album .lb-mount-fold { display: block; }
+.lb-mount-leaf {
+  background:
+    repeating-linear-gradient(0deg, rgb(112 92 62 / 0.03) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgb(236 226 198), rgb(230 219 188));
+  box-shadow: 0 0.6vh 1.2vh rgb(60 46 30 / 0.3), inset 0 0 0 1px rgb(120 98 64 / 0.3);
+}
+.lb-mount-leaf-l { background-color: rgb(236 226 198); }
+.lb-mount-fold {
+  background: linear-gradient(90deg, transparent, rgb(90 70 44 / 0.22) 45%, rgb(90 70 44 / 0.3) 50%, rgb(255 250 235 / 0.25) 55%, transparent);
+}
+
+/* 题字 */
+.lb-mount-verse {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 0.55em;
+  font-family: var(--font-kai);
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: rgb(var(--ui-ink) / 0.92);
+}
+.lb-mount-album .lb-mount-verse { color: rgb(30 26 24 / 0.92); letter-spacing: 0.22em; }
+/* 写在画外（扇旁的素绢、卷首的绫）：裱料不分昼夜，字永远是墨 */
+.lb-mount-verse-out { color: rgb(30 26 24 / 0.9); }
+.lb-mount-col-later { font-size: 0.86em; margin-top: 1.4em; }
+
+/* 印 */
+.lb-mount-seal {
+  transform-origin: 50% 30%;
+  opacity: 0;
+}
+.lb-mount-seal-ghost { filter: blur(0.35vh); }
+
+/* 起身的提示：画外的素绢上，一行小字 */
+.lb-mount-foot {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 1.8vh/1 var(--font-kai);
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: rgb(60 48 39 / 0.78);
+  opacity: 0;
+}
+.lb-mount-foot .lb-key { color: rgb(60 48 39 / 0.6); }
+
+/* ── 结尾的落款（cards.ts 的 EndCard）：卡上留着印的位置，按下去才有 ──
+   放在这里是因为它和坐看的钤印是同一件事：画上的印由人来按。 */
+.lb-end-spot {
+  position: relative;
+  width: 4.2vh;
+  height: 6.3vh;
+}
+.lb-end-spot .lb-end-seal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4.2vh;
+  transform-origin: 50% 40%;
+}
+.lb-end-ghost { filter: blur(0.4vh); }
+.lb-end-ask {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: 4.2vh;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 2.5vh/1 var(--font-kai);
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: rgb(var(--ui-ink));
+  opacity: 0;
+}

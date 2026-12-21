@@ -1,0 +1,22 @@
+{
+  // 桌面外壳（主进程 + preload）单独编译：npm run desktop:build → desktop/out/
+  //   main.ts     → out/main.js     （ES module：package.json 是 "type": "module"）
+  //   preload.cts → out/preload.cjs （CommonJS：沙盒里的 preload 不能是 ES module）
+  // 游戏本身（src/）不在这里，照旧由根目录的 tsconfig 检查、Vite 打包。
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    "strict": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": ".",
+    "outDir": "out",
+    "sourceMap": false,
+    "declaration": false
+  },
+  "include": ["main.ts", "preload.cts", "api.d.ts"]
+}

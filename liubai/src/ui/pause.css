@@ -1,0 +1,165 @@
+/* 暂歇：一张绢页盖在停住的画面上。不随昼夜变色（它是一页纸）。按真实时间淡入淡出。 */
+
+.lb-pause {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+  color: rgb(30 26 24);
+  --mark: rgb(30 26 24);
+}
+.lb-pause.lb-red { --mark: #ba392a; }
+.lb-pause.lb-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.35s ease, visibility 0s;
+}
+.lb-pause * { pointer-events: auto; }
+
+.lb-pause-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgb(110 90 60 / 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(110 90 60 / 0.025) 0 1px, transparent 1px 3px),
+    radial-gradient(90% 80% at 50% 50%, rgb(236 225 196 / 0.90), rgb(228 214 180 / 0.86) 70%, rgb(214 196 156 / 0.86));
+}
+
+.lb-pause-head {
+  position: absolute;
+  right: 17vw;
+  top: 50%;
+  transform: translateY(-62%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2vh;
+}
+.lb-pause-title { font: 6vh/1 var(--font-title); letter-spacing: 0.3em; }
+.lb-pause-seal { width: 2.9vh; }
+
+.lb-pause-body {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -58%);
+  width: min(56vh, 46vw);
+}
+.lb-pause-page { display: none; }
+.lb-pause-page.lb-on { display: block; }
+
+.lb-pause-item {
+  position: relative;
+  font: 3vh/1 var(--font-kai);
+  letter-spacing: 0.42em;
+  padding: 1.5vh 0 1.5vh 3vh;
+  color: rgb(30 26 24 / 0.5);
+  cursor: pointer;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.lb-pause-item.lb-focus { color: rgb(30 26 24); }
+.lb-pause-item.lb-focus::before {
+  content: '';
+  position: absolute;
+  left: 0.6vh;
+  top: 50%;
+  width: 0.9vh;
+  height: 0.9vh;
+  margin-top: -0.5vh;
+  border-radius: 50%;
+  background: var(--mark);
+}
+
+/* 设置的一行：左名右值 */
+.lb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 2.5vh;
+  letter-spacing: 0.3em;
+}
+.lb-row-value {
+  display: flex;
+  align-items: center;
+  gap: 1.6vh;
+  font-family: var(--font-song);
+  font-size: 1.9vh;
+  letter-spacing: 0.1em;
+}
+.lb-slider {
+  position: relative;
+  display: inline-block;
+  width: 18vh;
+  height: 2.4vh;
+  cursor: pointer;
+}
+.lb-slider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgb(30 26 24 / 0.35);
+}
+.lb-slider-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -0.5px;
+  background: rgb(30 26 24 / 0.85);
+}
+.lb-slider-knob {
+  position: absolute;
+  top: 50%;
+  width: 1.1vh;
+  height: 1.1vh;
+  margin: -0.55vh 0 0 -0.55vh;
+  border-radius: 50%;
+  background: var(--mark);
+}
+.lb-slider-num { min-width: 4ch; text-align: right; }
+.lb-choice { color: rgb(30 26 24 / 0.42); cursor: pointer; padding: 0 0.2em; }
+.lb-choice.lb-chosen { color: rgb(30 26 24); border-bottom: 1px solid rgb(30 26 24 / 0.7); }
+.lb-dot { color: rgb(30 26 24 / 0.3); padding: 0 0.3em; }
+.lb-back { margin-top: 1.6vh; font-size: 2.5vh; }
+
+.lb-pause-ask { font: 3.2vh/1 var(--font-kai); letter-spacing: 0.4em; padding-left: 3vh; }
+.lb-pause-note {
+  font: 1.9vh/1.6 var(--font-song);
+  letter-spacing: 0.15em;
+  color: rgb(60 48 39 / 0.85);
+  padding: 2vh 0 2.6vh 3vh;
+}
+.lb-pause-choices { display: flex; gap: 4vh; }
+.lb-pause-choices .lb-pause-item { font-size: 2.6vh; }
+
+/* 按键卡 */
+.lb-pause-controls {
+  position: absolute;
+  left: 7vw;
+  bottom: 8vh;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-auto-flow: row;
+  column-gap: 4.5vh;
+  row-gap: 1vh;
+  font: 1.55vh/1.2 var(--font-song);
+  letter-spacing: 0.08em;
+  color: rgb(60 48 39 / 0.85);
+}
+.lb-ctl { display: flex; gap: 1.2vh; white-space: nowrap; }
+.lb-ctl-key { min-width: 6.5vh; color: rgb(30 26 24); }
+
+/* 收卷：字和按键卡淡掉，只剩一页绢，卷轴收起的声音里退出 */
+.lb-pause.lb-closing .lb-pause-body,
+.lb-pause.lb-closing .lb-pause-head,
+.lb-pause.lb-closing .lb-pause-controls {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}

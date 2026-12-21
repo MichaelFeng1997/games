@@ -1,0 +1,82 @@
+{
+  "about": "《留白》贴图素材的来源与做法。原图全部是博物馆公开的 CC0 扫描；产物是 public/tex/ 下的 8 位灰度 PNG（只有亮度，颜色在 src/render/glsl.ts）。重做：node tools/assets/tex/build.mjs --src <原图目录>",
+  "outputs": [
+    { "file": "public/tex/silk.png", "what": "绢的经纬（512² 无缝，128 = 平均）", "from": ["zmf"] },
+    { "file": "public/tex/stain.png", "what": "绢上的旧色：水渍、霉点、经向深浅（1024×576，128 = 平均，镜像平铺）", "from": ["zmf"] },
+    { "file": "public/tex/stamps.png", "what": "笔印图集（1024×768，白 = 墨，笔的走向朝 +V）：披麻长线、苔点、斧劈侧锋、松针、点叶", "from": ["jzy", "chs", "xg", "zmf"] }
+  ],
+  "sources": [
+    {
+      "id": "zmf",
+      "file": "cma/1978.66_full.tif",
+      "title": "Zhao Mengfu, River Village: Fisherman's Joy (c. 1302–3)",
+      "institution": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund 1978.66",
+      "page": "https://clevelandart.org/art/1978.66",
+      "download": "https://openaccess-cdn.clevelandart.org/1978.66/1978.66_full.tif",
+      "license": "CC0 1.0 (CMA Open Access, https://www.clevelandart.org/open-access)"
+    },
+    {
+      "id": "chs",
+      "file": "cma/1966.366_full.tif",
+      "title": "Chen Hongshou, The Mountain of Five Cataracts (c. 1630)",
+      "institution": "The Cleveland Museum of Art, John L. Severance Fund 1966.366",
+      "page": "https://clevelandart.org/art/1966.366",
+      "download": "https://openaccess-cdn.clevelandart.org/1966.366/1966.366_full.tif",
+      "license": "CC0 1.0 (CMA Open Access, https://www.clevelandart.org/open-access)"
+    },
+    {
+      "id": "xg",
+      "file": "met/DP153511.jpg",
+      "title": "Xia Gui, Returning Home in a Driving Rain (early 13th c.), detail image DP153511",
+      "institution": "The Metropolitan Museum of Art, Purchase, The Dillon Fund Gift, 1982 (1982.7.3)",
+      "page": "https://www.metmuseum.org/art/collection/search/36141",
+      "download": "https://images.metmuseum.org/CRDImages/as/original/DP153511.jpg",
+      "license": "CC0 1.0 (Met Open Access, https://www.metmuseum.org/policies/image-resources)"
+    },
+    {
+      "id": "jzy",
+      "file": "met/DP-26843-001.jpg",
+      "title": "Wang Gai et al., Mustard Seed Garden Manual of Painting, 1679 (page)",
+      "institution": "The Metropolitan Museum of Art, Rogers Fund, 1924 (CP14)",
+      "page": "https://www.metmuseum.org/art/collection/search/63208",
+      "download": "https://images.metmuseum.org/CRDImages/as/original/DP-26843-001.jpg",
+      "license": "CC0 1.0 (Met Open Access, https://www.metmuseum.org/policies/image-resources)"
+    }
+  ],
+  "silk": { "source": "zmf", "crop": [3880, 380], "size": 512, "wrap": 32, "sigma": 20, "gain": 3 },
+  "stain": { "source": "zmf", "crop": [3400, 450, 1600, 900], "size": [1024, 576], "blur": 2.5, "sigma": 150, "std": 22 },
+  "stampAtlas": { "width": 1024, "height": 768 },
+  "stampLayout": {
+    "pima": { "x": 0, "y": 0, "w": 32, "h": 256, "cols": 16, "count": 16 },
+    "fupi": { "x": 512, "y": 0, "w": 128, "h": 256, "cols": 4, "count": 8 },
+    "moss": { "x": 0, "y": 256, "w": 32, "h": 32, "cols": 16, "count": 32 },
+    "pine": { "x": 0, "y": 384, "w": 128, "h": 128, "cols": 4, "count": 8 },
+    "cluster": { "x": 512, "y": 512, "w": 128, "h": 128, "cols": 4, "count": 8 }
+  },
+  "stamps": {
+    "pima": [
+      { "source": "jzy", "crop": [1000, 1000, 630, 640], "ink": { "bg": 14, "gain": 2.2, "pre": 0.8 },
+        "pick": { "count": 14, "thr": 0.42, "lo": 0.1, "hi": 0.9, "minArea": 120, "minLen": 110, "maxLen": 520, "elong": 6 } },
+      { "source": "chs", "crop": [1300, 1350, 900, 1000], "ink": { "bg": 12, "gain": 2.6, "pre": 1.5 },
+        "pick": { "count": 2, "thr": 0.44, "lo": 0.24, "hi": 0.80, "minArea": 150, "minLen": 120, "maxLen": 520, "elong": 7 } }
+    ],
+    "moss": [
+      { "source": "chs", "crop": [1000, 700, 1000, 700], "ink": { "bg": 12, "gain": 2.6, "pre": 1.2 },
+        "pick": { "count": 16, "thr": 0.5, "lo": 0.55, "hi": 0.95, "minSide": 7, "maxSide": 34, "maxElong": 2.6, "minArea": 25 } },
+      { "source": "chs", "crop": [300, 3000, 900, 700], "ink": { "bg": 16, "gain": 2.2, "pre": 1.2 },
+        "pick": { "count": 16, "thr": 0.55, "lo": 0.3, "hi": 0.95, "minSide": 10, "maxSide": 40, "maxElong": 2.2, "minArea": 60 } }
+    ],
+    "fupi": [
+      { "source": "xg", "crop": [380, 2080, 400, 800], "ink": { "bg": 18, "gain": 2.2, "pre": 2.6 },
+        "pick": { "lo": 0.12, "hi": 0.85, "feather": 0.16, "windows": [[140, 200, 19, 200], [155, 300, 20, 200], [175, 400, 21, 200], [195, 500, 22, 200], [215, 600, 23, 180], [150, 260, 20, 160], [185, 450, 21, 160], [130, 160, 18, 160]] } }
+    ],
+    "pine": [
+      { "source": "zmf", "crop": [4300, 2100, 1000, 800], "ink": { "bg": 12, "gain": 2.6, "pre": 1.5 },
+        "pick": { "lo": 0.46, "hi": 0.95, "feather": 0.22, "round": true, "windows": [[470, 345, 0, 175], [340, 495, 0, 160], [848, 452, 0, 180], [215, 735, 0, 170], [130, 640, 0, 170], [510, 645, 0, 160], [748, 690, 0, 180], [965, 405, 0, 150]] } }
+    ],
+    "cluster": [
+      { "source": "chs", "crop": [300, 3000, 900, 700], "ink": { "bg": 16, "gain": 2.2, "pre": 1.2 },
+        "pick": { "lo": 0.2, "hi": 0.95, "feather": 0.24, "round": true, "windows": [[250, 130, 0, 150], [400, 420, 0, 150], [560, 480, 0, 150], [150, 520, 0, 150], [700, 230, 0, 150], [330, 230, 0, 140], [650, 420, 0, 150], [450, 620, 0, 140]] } }
+    ]
+  }
+}

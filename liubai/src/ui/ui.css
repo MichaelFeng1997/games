@@ -1,0 +1,273 @@
+/* 界面的公共部分：图层、竖排、字背后的云气、地名、研色、题字、提示、气。
+   颜色一律引用 theme.ts 每帧写的 --ui-* 变量（白天墨色，夜里银/金）。 */
+
+#ui {
+  --ui-ink: 30 26 24;
+  --ui-ink-warm: 60 48 39;
+  --ui-mist: 236 225 195;
+  --ui-paper: 222 207 170;
+  --ui-seal: #1e1a18;
+  color: rgb(var(--ui-ink));
+}
+
+.lb-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lb-layer > * { pointer-events: none; }
+
+.lb-vert {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.lb-inktext .lb-ch { display: inline-block; }
+
+/* 字背后的一团云气：绢色（夜里是青纸色）的晕，边缘化开，不是框 */
+.lb-mist { position: absolute; isolation: isolate; }
+.lb-mist::before {
+  content: '';
+  position: absolute;
+  inset: -45% -60%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(var(--ui-mist) / 0.80), rgb(var(--ui-mist) / 0.55) 42%, rgb(var(--ui-mist) / 0.18) 74%, rgb(var(--ui-mist) / 0) 100%);
+}
+.lb-mist-wide::before { inset: -22% -42%; }
+
+.lb-seal-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ── 地名 ── */
+.lb-place {
+  right: 6.5vw;
+  top: 11vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4vh;
+}
+.lb-place-name {
+  font: 4.3vh/1 var(--font-kai);
+  letter-spacing: 0.32em;
+  color: rgb(var(--ui-ink));
+}
+.lb-place-seal { width: 2.3vh; opacity: 0; margin-top: -0.6vh; }
+
+/* ── 研色 ── */
+.lb-pig {
+  right: 11vw;
+  top: 50%;
+  transform: translateY(-56%);
+}
+.lb-pig-cols {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 2.4vh;
+}
+.lb-pig-name {
+  font: 11vh/1 var(--font-title);
+  letter-spacing: 0.08em;
+  color: rgb(var(--ui-ink));
+}
+.lb-pig-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2vh;
+  padding-top: 5.5vh;
+}
+.lb-pig-line {
+  font: 2.9vh/1.2 var(--font-kai);
+  letter-spacing: 0.22em;
+  color: rgb(var(--ui-ink-warm));
+}
+.lb-pig-seal { width: 4.6vh; opacity: 0; }
+
+/* ── 题字 ── */
+.lb-inscr {
+  right: 10vw;
+  top: 50%;
+  transform: translateY(-58%);
+}
+.lb-inscr-text {
+  font: 3.7vh/1.3 var(--font-kai);
+  letter-spacing: 0.34em;
+  color: rgb(var(--ui-ink));
+}
+.lb-inscr.lb-left { right: auto; left: 10vw; }
+
+/* ── 结尾 ── */
+.lb-end {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -54%);
+}
+.lb-end-cols {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 2.6vh;
+}
+.lb-end-title {
+  font: 7.4vh/1 var(--font-title);
+  letter-spacing: 0.22em;
+}
+.lb-end-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2vh;
+  padding-top: 9vh;
+}
+.lb-end-line {
+  font: 2.7vh/1.2 var(--font-kai);
+  letter-spacing: 0.26em;
+  color: rgb(var(--ui-ink-warm));
+}
+.lb-end-seal { width: 3.6vh; opacity: 0; }
+
+/* ── 轻声一句 ── */
+.lb-whisper {
+  left: 50%;
+  top: 19vh;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 2.6vh/1 var(--font-kai);
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+}
+.lb-whisper.lb-center { top: 47vh; font-size: 3vh; }
+.lb-whisper.lb-center::before { display: none; }
+
+/* ── 交互提示 ── */
+.lb-prompt {
+  left: 50%;
+  bottom: 8.6vh;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 2.6vh/1 var(--font-kai);
+  letter-spacing: 0.24em;
+}
+.lb-key {
+  font-family: var(--font-song);
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  color: rgb(var(--ui-ink-warm));
+  margin-right: 0.35em;
+}
+
+/* ── 教学提示 ── */
+.lb-hint {
+  left: 5.5vw;
+  bottom: 13vh;
+  white-space: nowrap;
+  font: 2.25vh/1.5 var(--font-kai);
+  letter-spacing: 0.16em;
+}
+.lb-hint .lb-key { margin: 0 0.1em; }
+
+/* ── 略过 ── */
+.lb-skip {
+  position: absolute;
+  right: 4.5vw;
+  bottom: 5vh;
+  font: 1.6vh/1 var(--font-song);
+  letter-spacing: 0.3em;
+  color: rgb(var(--ui-ink) / 0.75);
+}
+.lb-skip-bar {
+  height: 1px;
+  margin-top: 0.8vh;
+  background: rgb(var(--ui-ink) / 0.8);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ── 气 ── */
+.lb-qi {
+  position: absolute;
+  left: 50%;
+  bottom: 3.4vh;
+  transform: translate(-50%, 0);
+  opacity: 0;
+}
+.lb-qi-canvas { display: block; }
+
+/* ── 形（气左边的一竖）与墨（竖上头的笔尖）：vital.ts ── */
+.lb-vital {
+  position: absolute;
+  /* 竖的收笔与气那一横的中线齐：3.4vh + 1.7×粗 − 1.0×粗（画布底下留的余量） */
+  bottom: calc(3.4vh + 0.7 * 1.25vh);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 0.25vh;
+}
+/* 笔在竖的左边，笔尖落在那一横的高度上 */
+.lb-vital-brush { display: block; margin-bottom: 0.6vh; }
+.lb-vital-shu { display: block; }
+
+/* ── 锁定的点（比坠下的墨滴、飘的叶子大一圈，1280×800 下约 17 像素宽） ── */
+.lb-lockmark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.1vh;
+  color: rgb(var(--ui-ink));
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+.lb-lockmark-svg { display: block; width: 100%; height: auto; fill: currentColor; }
+
+/* ── Boss 题签：左上竖排，名字下一笔（bosscard.ts） ── */
+.lb-boss {
+  left: 5vw;
+  top: 8vh;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 1.3vh;
+}
+.lb-boss-main { display: flex; flex-direction: column; align-items: center; }
+.lb-boss-name {
+  font: 5.4vh/1 var(--font-title);
+  letter-spacing: 0.06em;
+  color: rgb(var(--ui-ink));
+}
+.lb-boss-stroke { display: block; margin-top: 0.6vh; }
+.lb-boss-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4vh;
+  padding-top: 1.2vh;
+}
+.lb-boss-line {
+  font: 2.1vh/1.2 var(--font-kai);
+  letter-spacing: 0.2em;
+  color: rgb(var(--ui-ink));
+}
+.lb-boss-by {
+  font: 1.6vh/1.2 var(--font-kai);
+  letter-spacing: 0.14em;
+  color: rgb(var(--ui-ink-warm));
+}
+
+/* ── 整屏淡到绢色 ── */
+.lb-fade {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--ui-paper));
+  opacity: 0;
+}
+
+/* 长卷、暂歇打开时，画面上的小字都收起来 */
+.lb-overlay .lb-qi,
+.lb-overlay .lb-vital,
+.lb-overlay .lb-lockmark,
+.lb-overlay .lb-prompt,
+.lb-overlay .lb-hint,
+.lb-overlay .lb-place,
+.lb-overlay .lb-whisper,
+.lb-overlay .lb-skip { visibility: hidden; }

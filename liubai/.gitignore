@@ -1,0 +1,8 @@
+node_modules
+dist
+*.tsbuildinfo
+.DS_Store
+.shots
+.vite-cache
+__pycache__/
+*.pyc

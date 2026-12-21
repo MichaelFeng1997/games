@@ -1,0 +1,34 @@
+{
+  "about": "溪、河、瀑布的水纹贴图",
+  "script": "tools/assets/tex/f2-tex.sh",
+  "note": "Luminance-only ink masks (white = ink). Colour stays in src/render/glsl.ts. Originals are kept outside the project.",
+  "sources": [
+    {
+      "id": "cma-1968.213",
+      "title": "Clouds and Waves at the Wu Gorge (巫峽雲濤圖)",
+      "author": "Xie Shichen (Chinese, 1487–after 1567)",
+      "institution": "The Cleveland Museum of Art",
+      "page": "https://clevelandart.org/art/1968.213",
+      "download": "https://openaccess-cdn.clevelandart.org/1968.213/1968.213_full.tif",
+      "licence": "CC0 1.0 (CMA Open Access)",
+      "file": "1968.213_full.tif",
+      "size": "1887×5000, 28315180 bytes"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "public/tex/f2-waves.png",
+      "size": "512×128 gray8, tiles both ways",
+      "from": "cma-1968.213",
+      "crop": "x 900, y 4210, 600×200 (wave bundles at the gorge mouth)",
+      "use": "dry-brush density inside the procedural stream/river wave lines (src/env/water.ts streamLines, uWaveTex)"
+    },
+    {
+      "file": "public/tex/f2-torrent.png",
+      "size": "256×512 gray8, tiles vertically",
+      "from": "cma-1968.213",
+      "crop": "x 120, y 2900, 300×600 (vertical torrent threads)",
+      "use": "water threads scrolling down each waterfall strand (src/env/water.ts FALL_FRAG, uTorrentTex)"
+    }
+  ]
+}

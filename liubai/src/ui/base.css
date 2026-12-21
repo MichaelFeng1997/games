@@ -1,0 +1,56 @@
+/* 全局基础样式。界面的具体样式放在 ui/ 下各自的文件里。 */
+:root {
+  --silk: #d9c9a3;
+  --silk-light: #eadfc4;
+  --ink: #221c18;
+  --ink-soft: rgba(34, 28, 24, 0.72);
+  --cinnabar: #b5382a;
+  /* 字体随游戏一起发（public/fonts/，SIL OFL 1.1，子集由 tools/fonts/build.py 生成）：
+     正文、题字、地名、印都用朱雀仿宋；几处大字（题名、颜料名、卷首·终、暂歇）用志莽行书。
+     每台机器上都一样；后面的系统字体只在字体没加载出来时兜底。 */
+  --font-song: 'Liubai Text', 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', serif;
+  --font-kai: 'Liubai Text', 'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', serif;
+  --font-title: 'Liubai Title', 'Liubai Text', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+}
+@font-face {
+  font-family: 'Liubai Text';
+  src: url('/fonts/liubai-text.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Liubai Title';
+  src: url('/fonts/liubai-title.woff2') format('woff2');
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--silk);
+  color: var(--ink);
+  font-family: var(--font-song);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#ui > * { pointer-events: none; }
+.lb-devbanner {
+  position: fixed; left: 8px; top: 8px; z-index: 99;
+  font: 12px/1.4 ui-monospace, Menlo, monospace;
+  color: #7a1d12; background: rgba(255, 240, 220, 0.85);
+  padding: 4px 8px; border-radius: 4px; white-space: pre; pointer-events: none;
+}

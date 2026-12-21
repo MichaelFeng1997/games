@@ -1,0 +1,1512 @@
+{
+  "about": "《留白》的录音素材清单。原件不进项目：build.mjs 先在 localDirs 里找 file，找不到就从 download 重新下载到缓存目录（只当媒体文件解码，从不执行）。每个输出文件（outputs）写明它用了哪些原件、截取的时间窗、滤波、增益和用途。只收 CC0 与 CC BY 3.0（署名见 CREDITS.md）。Bonsyou5599 的录音是 CC BY 2.1 JP，不在收录范围内，没有用。",
+  "localDirs": [],
+  "defaults": {
+    "bed": {
+      "rate": 32000,
+      "bitrate": "48k",
+      "rmsDb": -20,
+      "xfade": 2,
+      "wrap": 0.25
+    },
+    "sprite": {
+      "rate": 48000,
+      "bitrate": "64k",
+      "gap": 0.12,
+      "fadeIn": 0.003,
+      "fadeOut": 0.03,
+      "peakDb": -1
+    }
+  },
+  "sources": {
+    "bsb1446": {
+      "title": "Small waves and beach #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/small-waves-and-beach-1-s1446.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1446.flac",
+      "file": "bsb1446.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb2754": {
+      "title": "Mountain stream #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/mountain-stream-1-s2754.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/2754.flac",
+      "file": "bsb2754.flac",
+      "license": "CC0 1.0"
+    },
+    "molln": {
+      "title": "2024-07-26 Molln (Oberösterreich) Bachlauf plätschert (Krumme Steyerling bei Piesslingerstraße)",
+      "author": "DrTrumpet (Wikimedia Commons)",
+      "page": "https://commons.wikimedia.org/wiki/File:2024-07-26_Molln_(Ober%C3%B6sterreich)_Bachlauf_pl%C3%A4tschert_(Krumme_Steyerling_bei_Piesslingerstra%C3%9Fe).wav",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/2/29/2024-07-26_Molln_%28Ober%C3%B6sterreich%29_Bachlauf_pl%C3%A4tschert_%28Krumme_Steyerling_bei_Piesslingerstra%C3%9Fe%29.wav",
+      "file": "wc_5911.wav",
+      "license": "CC0 1.0"
+    },
+    "bsb0507": {
+      "title": "Small cascade",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/small-cascade-s0507.html",
+      "download": "https://bigsoundbank.com/UPLOAD/aiff/0507.aiff",
+      "file": "bsb0507.aiff",
+      "license": "CC0 1.0"
+    },
+    "bsb2756": {
+      "title": "Mountain stream #3",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/mountain-stream-3-s2756.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/2756.flac",
+      "file": "bsb2756.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb0871": {
+      "title": "Small dam",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/small-dam-s0871.html",
+      "download": "https://bigsoundbank.com/UPLOAD/aiff/0871.aiff",
+      "file": "bsb0871.aiff",
+      "license": "CC0 1.0"
+    },
+    "bsb1290": {
+      "title": "Rain on puddle",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/rain-on-puddle-s1290.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1290.flac",
+      "file": "bsb1290.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb2679": {
+      "title": "Rain under an umbrella",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/rain-under-an-umbrella-s2679.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/2679.flac",
+      "file": "bsb2679.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb0908": {
+      "title": "Wind in tall grass",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/wind-in-tall-grass-s0908.html",
+      "download": "https://bigsoundbank.com/UPLOAD/aiff/0908.aiff",
+      "file": "bsb0908.aiff",
+      "license": "CC0 1.0"
+    },
+    "bsb0907": {
+      "title": "Wind in shrub",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/wind-in-shrub-s0907.html",
+      "download": "https://bigsoundbank.com/UPLOAD/aiff/0907.aiff",
+      "file": "bsb0907.aiff",
+      "license": "CC0 1.0"
+    },
+    "bsb0146": {
+      "title": "Strong wind #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/strong-wind-1-s0146.html",
+      "download": "https://bigsoundbank.com/UPLOAD/aiff/0146.aiff",
+      "file": "bsb0146.aiff",
+      "license": "CC0 1.0"
+    },
+    "bsb1880": {
+      "title": "Campaign at night #4",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/campaign-at-night-4-s1880.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1880.flac",
+      "file": "bsb1880.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb1020": {
+      "title": "Field cricket",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/field-cricket-s1020.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1020.flac",
+      "file": "bsb1020.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb0425": {
+      "title": "Song of nocturnal insect #2",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/song-of-nocturnal-insect-2-s0425.html",
+      "download": "https://bigsoundbank.com/UPLOAD/aiff/0425.aiff",
+      "file": "bsb0425.aiff",
+      "license": "CC0 1.0"
+    },
+    "bsb0819": {
+      "title": "One frog",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/one-frog-s0819.html",
+      "download": "https://bigsoundbank.com/UPLOAD/aiff/0819.aiff",
+      "file": "bsb0819.aiff",
+      "license": "CC0 1.0"
+    },
+    "bsb0997": {
+      "title": "Frogs #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/frogs-1-s0997.html",
+      "download": "https://bigsoundbank.com/UPLOAD/aiff/0997.aiff",
+      "file": "bsb0997.aiff",
+      "license": "CC0 1.0"
+    },
+    "bsb1632": {
+      "title": "Flag in the wind #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/flag-in-the-wind-1-s1632.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1632.flac",
+      "file": "bsb1632.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb1253": {
+      "title": "Steps in the grass (slow)",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/steps-in-the-grass-slow-s1253.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1253.flac",
+      "file": "bsb1253.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb0854": {
+      "title": "Steps in the short grass",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/steps-in-the-short-grass-s0854.html",
+      "download": "https://bigsoundbank.com/UPLOAD/aiff/0854.aiff",
+      "file": "bsb0854.aiff",
+      "license": "CC0 1.0"
+    },
+    "bsb3216": {
+      "title": "Footsteps on gravels #4",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/footsteps-on-gravels-4-s3216.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/3216.flac",
+      "file": "bsb3216.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb1845": {
+      "title": "Walk on pontoon",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/walk-on-pontoon-s1845.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1845.flac",
+      "file": "bsb1845.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb0839": {
+      "title": "Feet on pebbles",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/feet-on-pebbles-s0839.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/0839.flac",
+      "file": "bsb0839.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb0606": {
+      "title": "Step (shoe) on stone staircase",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/step-shoe-on-stone-staircase-s0606.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/0606.flac",
+      "file": "bsb0606.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb0495": {
+      "title": "Steps in the mud",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/steps-in-the-mud-s0495.html",
+      "download": "https://bigsoundbank.com/UPLOAD/aiff/0495.aiff",
+      "file": "bsb0495.aiff",
+      "license": "CC0 1.0"
+    },
+    "frankieL": {
+      "title": "Water step splashes (Yo Frankie!), sfx_step_water_l",
+      "author": "Blender Foundation (submitted to OpenGameArt by Lamoot)",
+      "page": "https://opengameart.org/content/water-step-splashes-yo-frankie",
+      "download": "https://opengameart.org/sites/default/files/sfx_step_water_l.flac",
+      "file": "oga_waterstep_l.flac",
+      "license": "CC BY 3.0",
+      "attribution": "Water step splashes (Yo Frankie!) by Blender Foundation, CC BY 3.0, via OpenGameArt (https://opengameart.org/content/water-step-splashes-yo-frankie)"
+    },
+    "frankieR": {
+      "title": "Water step splashes (Yo Frankie!), sfx_step_water_r",
+      "author": "Blender Foundation (submitted to OpenGameArt by Lamoot)",
+      "page": "https://opengameart.org/content/water-step-splashes-yo-frankie",
+      "download": "https://opengameart.org/sites/default/files/sfx_step_water_r.flac",
+      "file": "oga_waterstep_r.flac",
+      "license": "CC BY 3.0",
+      "attribution": "Water step splashes (Yo Frankie!) by Blender Foundation, CC BY 3.0, via OpenGameArt (https://opengameart.org/content/water-step-splashes-yo-frankie)"
+    },
+    "bsb1839": {
+      "title": "Jumping on grass #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/jumping-on-grass-1-s1839.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1839.flac",
+      "file": "bsb1839.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb1841": {
+      "title": "Jumping on wooden pontoon #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/jumping-on-wooden-pontoon-1-s1841.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1841.flac",
+      "file": "bsb1841.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb1529": {
+      "title": "Splash small #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/splash-small-1-s1529.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1529.flac",
+      "file": "bsb1529.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb1530": {
+      "title": "Splash small #2",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/splash-small-2-s1530.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1530.flac",
+      "file": "bsb1530.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb1519": {
+      "title": "Splash big #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/splash-big-1-s1519.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1519.flac",
+      "file": "bsb1519.flac",
+      "license": "CC0 1.0"
+    },
+    "kenneyCloth1": {
+      "title": "50 RPG sound effects: cloth1.ogg",
+      "author": "Kenney (kenney.nl)",
+      "page": "https://opengameart.org/content/50-rpg-sound-effects",
+      "download": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip",
+      "zipMember": "OGG/cloth1.ogg",
+      "file": "cloth1.ogg",
+      "license": "CC0 1.0"
+    },
+    "kenneyCloth2": {
+      "title": "50 RPG sound effects: cloth2.ogg",
+      "author": "Kenney (kenney.nl)",
+      "page": "https://opengameart.org/content/50-rpg-sound-effects",
+      "download": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip",
+      "zipMember": "OGG/cloth2.ogg",
+      "file": "cloth2.ogg",
+      "license": "CC0 1.0"
+    },
+    "kenneyCloth3": {
+      "title": "50 RPG sound effects: cloth3.ogg",
+      "author": "Kenney (kenney.nl)",
+      "page": "https://opengameart.org/content/50-rpg-sound-effects",
+      "download": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip",
+      "zipMember": "OGG/cloth3.ogg",
+      "file": "cloth3.ogg",
+      "license": "CC0 1.0"
+    },
+    "kenneyCloth4": {
+      "title": "50 RPG sound effects: cloth4.ogg",
+      "author": "Kenney (kenney.nl)",
+      "page": "https://opengameart.org/content/50-rpg-sound-effects",
+      "download": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip",
+      "zipMember": "OGG/cloth4.ogg",
+      "file": "cloth4.ogg",
+      "license": "CC0 1.0"
+    },
+    "kenneyBookClose": {
+      "title": "50 RPG sound effects: bookClose.ogg",
+      "author": "Kenney (kenney.nl)",
+      "page": "https://opengameart.org/content/50-rpg-sound-effects",
+      "download": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip",
+      "zipMember": "OGG/bookClose.ogg",
+      "file": "bookClose.ogg",
+      "license": "CC0 1.0"
+    },
+    "bsb2796": {
+      "title": "Road map #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/road-map-1-s2796.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/2796.flac",
+      "file": "bsb2796.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb2799": {
+      "title": "Road map #4",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/road-map-4-s2799.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/2799.flac",
+      "file": "bsb2799.flac",
+      "license": "CC0 1.0"
+    },
+    "bulbul": {
+      "title": "Pycnonotus sinensis call",
+      "author": "The Nature Box (Wikimedia Commons)",
+      "page": "https://commons.wikimedia.org/wiki/File:Pycnonotus_sinensis_call.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Pycnonotus_sinensis_call.ogg",
+      "file": "wc_56979.ogg",
+      "license": "CC0 1.0"
+    },
+    "bsb3486": {
+      "title": "Common blackbird #13",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/common-blackbird-13-s3486.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/3486.flac",
+      "file": "bsb3486.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb3496": {
+      "title": "Common blackbird #23",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/common-blackbird-23-s3496.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/3496.flac",
+      "file": "bsb3496.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb3474": {
+      "title": "Common blackbird #2",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/common-blackbird-2-s3474.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/3474.flac",
+      "file": "bsb3474.flac",
+      "license": "CC0 1.0"
+    },
+    "grusgrus": {
+      "title": "Grus grus.ogg",
+      "author": "Волков Владислав Петрович (Wikimedia Commons)",
+      "page": "https://commons.wikimedia.org/wiki/File:Grus_grus.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/0/06/Grus_grus.ogg",
+      "file": "wc_40799.ogg",
+      "license": "CC0 1.0"
+    },
+    "menar": {
+      "title": "Menar 20230214 115447.ogg",
+      "author": "Shyamal (Wikimedia Commons)",
+      "page": "https://commons.wikimedia.org/wiki/File:Menar_20230214_115447.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Menar_20230214_115447.ogg",
+      "file": "wc_28804.ogg",
+      "license": "CC0 1.0"
+    },
+    "bsb1763": {
+      "title": "Tawny owl #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/tawny-owl-1-s1763.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1763.flac",
+      "file": "bsb1763.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb1764": {
+      "title": "Tawny owl #2",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/tawny-owl-2-s1764.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1764.flac",
+      "file": "bsb1764.flac",
+      "license": "CC0 1.0"
+    },
+    "koshi": {
+      "title": "Windglockenspiel.Koshi.ogg",
+      "author": "Membeth (Wikimedia Commons)",
+      "page": "https://commons.wikimedia.org/wiki/File:Windglockenspiel.Koshi.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Windglockenspiel.Koshi.ogg",
+      "file": "wc_40536.ogg",
+      "license": "CC0 1.0"
+    },
+    "bsb2710": {
+      "title": "Bronze bell #8",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/bronze-bell-8-s2710.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/2710.flac",
+      "file": "bsb2710.flac",
+      "license": "CC0 1.0"
+    },
+    "vcslHB1": {
+      "title": "VCSL Hand Bells, Nepalese: HB_1.wav",
+      "author": "Versilian Studios (VCSL)",
+      "page": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Hand%20Bells%2C%20Nepalese/HB_1.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Bells%2C%20Nepalese/HB_1.wav",
+      "file": "vcsl_hand_HB_1.wav",
+      "license": "CC0 1.0"
+    },
+    "vcslHB3": {
+      "title": "VCSL Hand Bells, Nepalese: HB_3.wav",
+      "author": "Versilian Studios (VCSL)",
+      "page": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Hand%20Bells%2C%20Nepalese/HB_3.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Bells%2C%20Nepalese/HB_3.wav",
+      "file": "vcsl_hand_HB_3.wav",
+      "license": "CC0 1.0"
+    },
+    "bsb1110": {
+      "title": "Tibetan bowl struck #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/tibetan-bowl-struck-s1110.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/1110.flac",
+      "file": "bsb1110.flac",
+      "license": "CC0 1.0"
+    },
+    "bsb2553": {
+      "title": "Tibetan bowl struck #2",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "page": "https://bigsoundbank.com/tibetan-bowl-struck-2-s2553.html",
+      "download": "https://bigsoundbank.com/UPLOAD/flac/2553.flac",
+      "file": "bsb2553.flac",
+      "license": "CC0 1.0"
+    },
+    "slitHi": {
+      "title": "VCSL Slit Drum: LogDrumHi_MedM_v2_rr1_Sum.wav",
+      "author": "Versilian Studios (VCSL)",
+      "page": "https://github.com/sgossner/VCSL/tree/master/Idiophones/Struck%20Idiophones/Slit%20Drum",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Slit%20Drum/LogDrumHi_MedM_v2_rr1_Sum.wav",
+      "file": "vcsl_slit_LogDrumHi_MedM_v2_rr1_Sum.wav",
+      "license": "CC0 1.0"
+    },
+    "slitLo": {
+      "title": "VCSL Slit Drum: LogDrumLo_MedM_v2_rr1_Sum.wav",
+      "author": "Versilian Studios (VCSL)",
+      "page": "https://github.com/sgossner/VCSL/tree/master/Idiophones/Struck%20Idiophones/Slit%20Drum",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Slit%20Drum/LogDrumLo_MedM_v2_rr1_Sum.wav",
+      "file": "vcsl_slit_LogDrumLo_MedM_v2_rr1_Sum.wav",
+      "license": "CC0 1.0"
+    },
+    "gong": {
+      "title": "VCSL Gong 1: gong_mf.wav",
+      "author": "Versilian Studios (VCSL)",
+      "page": "https://github.com/sgossner/VCSL/blob/master/Idiophones/Struck%20Idiophones/Gong%201/gong_mf.wav",
+      "download": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Gong%201/gong_mf.wav",
+      "file": "vcsl_gong_gong_mf.wav",
+      "license": "CC0 1.0"
+    },
+    "taiko": {
+      "title": "和太鼓の音オーディオ.ogg",
+      "author": "和太鼓奏者 大橋亮介 (Ryosuke Ohashi), via Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:%E5%92%8C%E5%A4%AA%E9%BC%93%E3%81%AE%E9%9F%B3%E3%82%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AA.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a8/%E5%92%8C%E5%A4%AA%E9%BC%93%E3%81%AE%E9%9F%B3%E3%82%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AA.ogg",
+      "file": "wc_29894.ogg",
+      "license": "CC BY 3.0",
+      "attribution": "和太鼓の音オーディオ.ogg — taiko by 和太鼓奏者 大橋亮介, CC BY 3.0 (YouTube 'Creative Commons Attribution license (reuse allowed)'), via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:%E5%92%8C%E5%A4%AA%E9%BC%93%E3%81%AE%E9%9F%B3%E3%82%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AA.ogg)"
+    }
+  },
+  "outputs": [
+    {
+      "id": "lake",
+      "type": "bed",
+      "role": "湖水拍岸：替换合成的 lap 床",
+      "src": "bsb1446",
+      "start": 44,
+      "length": 40,
+      "filters": "highpass=f=40"
+    },
+    {
+      "id": "stream",
+      "type": "bed",
+      "role": "溪流（远一点、匀）：替换合成的 stream 床",
+      "src": "bsb2754",
+      "start": 60,
+      "length": 30,
+      "filters": "highpass=f=40"
+    },
+    {
+      "id": "brook",
+      "type": "bed",
+      "role": "近处溪水的潺潺：走到溪边才叠上来",
+      "src": "molln",
+      "start": 1,
+      "length": 22,
+      "filters": "highpass=f=60"
+    },
+    {
+      "id": "cascade",
+      "type": "bed",
+      "role": "小跌水：峡口、桥下、瀑布顶上",
+      "src": "bsb0507",
+      "start": 1,
+      "length": 24,
+      "filters": "highpass=f=50"
+    },
+    {
+      "id": "fall-far",
+      "type": "bed",
+      "role": "大瀑布的中远景（隆隆之上的“哗”）：替换远处的合成 fallRoar",
+      "src": "bsb2756",
+      "start": 30,
+      "length": 30,
+      "filters": "highpass=f=40"
+    },
+    {
+      "id": "fall-near",
+      "type": "bed",
+      "role": "瀑底的轰鸣：替换近处的合成 fallRoar",
+      "src": "bsb0871",
+      "start": 10,
+      "length": 30,
+      "filters": "highpass=f=40"
+    },
+    {
+      "id": "rain-water",
+      "type": "bed",
+      "role": "雨落水面：替换合成的 rain.water 床",
+      "src": "bsb1290",
+      "start": 46,
+      "length": 24,
+      "filters": "highpass=f=90"
+    },
+    {
+      "id": "rain-umbrella",
+      "type": "bed",
+      "role": "伞下听雨：雨中撑开伞时的新床",
+      "src": "bsb2679",
+      "start": 2,
+      "length": 26,
+      "filters": "highpass=f=90"
+    },
+    {
+      "id": "wind-grass",
+      "type": "bed",
+      "role": "草间的风：地面上的风声床，阵风 LFO 推它的增益",
+      "src": "bsb0908",
+      "start": 10,
+      "length": 30,
+      "filters": "highpass=f=60"
+    },
+    {
+      "id": "wind-gust",
+      "type": "bed",
+      "role": "阵风：灌木里的一阵阵风，增益由同一条阵风 LFO 驱动",
+      "src": "bsb0907",
+      "start": 20,
+      "length": 45,
+      "filters": "highpass=f=60"
+    },
+    {
+      "id": "pine",
+      "type": "bed",
+      "role": "松涛：替换合成的 pine 床（两道 160 Hz 高通去掉吹麦的低频）",
+      "src": "bsb0146",
+      "start": 2,
+      "length": 30,
+      "filters": "highpass=f=160,highpass=f=160"
+    },
+    {
+      "id": "insects",
+      "type": "bed",
+      "role": "夏夜虫声（第一只蟋蟀床）",
+      "src": "bsb1880",
+      "start": 30,
+      "length": 30,
+      "filters": "highpass=f=300"
+    },
+    {
+      "id": "cricket",
+      "type": "bed",
+      "role": "近处的一只蟋蟀（第二只蟋蟀床）",
+      "src": "bsb1020",
+      "start": 0.5,
+      "length": 24,
+      "filters": "highpass=f=1500",
+      "pulsed": true,
+      "xfade": 0.04
+    },
+    {
+      "id": "insect-high",
+      "type": "bed",
+      "role": "高处的螽斯（第三只，很轻）",
+      "src": "bsb0425",
+      "start": 0.5,
+      "length": 11,
+      "filters": "highpass=f=2000",
+      "xfade": 2.5,
+      "search": 0.4
+    },
+    {
+      "id": "frog",
+      "type": "bed",
+      "role": "水边一只蛙（第一只蛙床）",
+      "src": "bsb0819",
+      "start": 0.3,
+      "length": 12,
+      "filters": "highpass=f=250",
+      "pulsed": true,
+      "xfade": 0.04
+    },
+    {
+      "id": "frogs",
+      "type": "bed",
+      "role": "蛙群（第二只蛙床）",
+      "src": "bsb0997",
+      "start": 20,
+      "length": 30,
+      "filters": "highpass=f=150"
+    },
+    {
+      "id": "flutter",
+      "type": "bed",
+      "role": "伞面兜风的抖动：替换合成的 flutter 床",
+      "src": "bsb1632",
+      "start": 30,
+      "length": 15,
+      "filters": "highpass=f=120"
+    },
+    {
+      "id": "foley",
+      "type": "sprite",
+      "early": true,
+      "role": "脚步、落地、衣袂、水花：一开场就要用",
+      "groups": [
+        {
+          "name": "step.grass",
+          "parts": [
+            {
+              "src": "bsb1253",
+              "win": [
+                0,
+                23.3
+              ],
+              "filters": "highpass=f=70",
+              "pick": 4,
+              "maxDur": 0.55
+            },
+            {
+              "src": "bsb0854",
+              "win": [
+                0,
+                30
+              ],
+              "filters": "highpass=f=70",
+              "pick": 2,
+              "maxDur": 0.55
+            }
+          ],
+          "crestDb": 13
+        },
+        {
+          "name": "step.earth",
+          "parts": [
+            {
+              "src": "bsb3216",
+              "win": [
+                0,
+                23.5
+              ],
+              "filters": "highpass=f=70",
+              "pick": 6,
+              "maxDur": 0.45
+            }
+          ],
+          "crestDb": 13
+        },
+        {
+          "name": "step.sand",
+          "parts": [
+            {
+              "src": "bsb0839",
+              "win": [
+                0,
+                16.8
+              ],
+              "filters": "highpass=f=120",
+              "pick": 6,
+              "maxDur": 0.55
+            }
+          ],
+          "crestDb": 13
+        },
+        {
+          "name": "step.wood",
+          "parts": [
+            {
+              "src": "bsb1845",
+              "win": [
+                0,
+                6.2
+              ],
+              "filters": "highpass=f=50",
+              "pick": 6,
+              "maxDur": 0.5,
+              "avoid": [
+                [
+                  2.9,
+                  3.2
+                ]
+              ]
+            }
+          ],
+          "crestDb": 13
+        },
+        {
+          "name": "step.rock",
+          "parts": [
+            {
+              "src": "bsb0606",
+              "win": [
+                0,
+                26.4
+              ],
+              "filters": "highpass=f=90,lowpass=f=5000",
+              "pick": 6,
+              "maxDur": 0.3
+            }
+          ],
+          "crestDb": 13
+        },
+        {
+          "name": "step.water",
+          "parts": [
+            {
+              "src": "frankieL",
+              "win": [
+                0,
+                0.78
+              ],
+              "filters": "highpass=f=70",
+              "at": [
+                [
+                  0,
+                  0.78
+                ]
+              ],
+              "softOnset": 0.004,
+              "fadeOut": 0.12
+            },
+            {
+              "src": "frankieR",
+              "win": [
+                0,
+                0.78
+              ],
+              "filters": "highpass=f=70",
+              "at": [
+                [
+                  0,
+                  0.78
+                ]
+              ],
+              "softOnset": 0.004,
+              "fadeOut": 0.12
+            },
+            {
+              "src": "frankieL",
+              "win": [
+                0,
+                0.78
+              ],
+              "filters": "highpass=f=70,equalizer=f=2500:t=q:w=1:g=-3",
+              "rate": 1.07,
+              "at": [
+                [
+                  0,
+                  0.72
+                ]
+              ],
+              "softOnset": 0.004,
+              "fadeOut": 0.12
+            },
+            {
+              "src": "frankieR",
+              "win": [
+                0,
+                0.78
+              ],
+              "filters": "highpass=f=70,equalizer=f=400:t=q:w=1:g=-3",
+              "rate": 0.93,
+              "at": [
+                [
+                  0,
+                  0.78
+                ]
+              ],
+              "softOnset": 0.004,
+              "fadeOut": 0.12
+            },
+            {
+              "src": "bsb0495",
+              "win": [
+                0,
+                9.6
+              ],
+              "filters": "highpass=f=70",
+              "pick": 2,
+              "maxDur": 0.5
+            }
+          ],
+          "crestDb": 13,
+          "eqClamp": 30
+        },
+        {
+          "name": "land.grass",
+          "parts": [
+            {
+              "src": "bsb1839",
+              "win": [
+                0.6,
+                1.35
+              ],
+              "filters": "highpass=f=40",
+              "pick": 1,
+              "maxDur": 0.6
+            }
+          ],
+          "crestDb": 14
+        },
+        {
+          "name": "land.wood",
+          "parts": [
+            {
+              "src": "bsb1841",
+              "win": [
+                0.55,
+                1.05
+              ],
+              "filters": "highpass=f=40",
+              "at": [
+                [
+                  0,
+                  0.5
+                ]
+              ]
+            }
+          ],
+          "crestDb": 14
+        },
+        {
+          "name": "cloth",
+          "parts": [
+            {
+              "src": "kenneyCloth1",
+              "win": [
+                0,
+                0.7
+              ],
+              "pick": 1,
+              "maxDur": 0.7
+            },
+            {
+              "src": "kenneyCloth2",
+              "win": [
+                0,
+                0.6
+              ],
+              "pick": 1,
+              "maxDur": 0.6
+            },
+            {
+              "src": "kenneyCloth3",
+              "win": [
+                0,
+                0.7
+              ],
+              "pick": 1,
+              "maxDur": 0.7
+            },
+            {
+              "src": "kenneyCloth4",
+              "win": [
+                0,
+                0.7
+              ],
+              "pick": 1,
+              "maxDur": 0.7
+            }
+          ],
+          "crestDb": 14
+        },
+        {
+          "name": "splash.small",
+          "parts": [
+            {
+              "src": "bsb1529",
+              "win": [
+                0,
+                1.7
+              ],
+              "filters": "highpass=f=60,lowpass=f=10000",
+              "at": [
+                [
+                  0,
+                  1.6
+                ]
+              ],
+              "softOnset": 0.004
+            },
+            {
+              "src": "bsb1530",
+              "win": [
+                0,
+                2.0
+              ],
+              "filters": "highpass=f=60,lowpass=f=10000",
+              "at": [
+                [
+                  0.05,
+                  1.85
+                ]
+              ],
+              "softOnset": 0.004
+            }
+          ]
+        },
+        {
+          "name": "splash.big",
+          "parts": [
+            {
+              "src": "bsb1519",
+              "win": [
+                0,
+                2.8
+              ],
+              "filters": "highpass=f=40,lowpass=f=10000",
+              "at": [
+                [
+                  0.02,
+                  2.7
+                ]
+              ],
+              "softOnset": 0.006
+            }
+          ]
+        },
+        {
+          "name": "water.exit",
+          "parts": [
+            {
+              "src": "bsb1530",
+              "win": [
+                0.6,
+                2.2
+              ],
+              "filters": "highpass=f=120,lowpass=f=9000",
+              "at": [
+                [
+                  0,
+                  1.5
+                ]
+              ],
+              "softOnset": 0.01
+            },
+            {
+              "src": "bsb1529",
+              "win": [
+                0.4,
+                1.7
+              ],
+              "filters": "highpass=f=120,lowpass=f=9000",
+              "at": [
+                [
+                  0,
+                  1.2
+                ]
+              ],
+              "softOnset": 0.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "type": "sprite",
+      "early": true,
+      "role": "开卷、收卷（长卷地图、标题）：一开场就要用",
+      "groups": [
+        {
+          "name": "scroll.open",
+          "parts": [
+            {
+              "src": "bsb2796",
+              "win": [
+                0,
+                5.9
+              ],
+              "filters": "highpass=f=140",
+              "at": [
+                [
+                  0.15,
+                  1.45
+                ],
+                [
+                  3.55,
+                  5.1
+                ]
+              ]
+            }
+          ],
+          "crestDb": 15
+        },
+        {
+          "name": "scroll.close",
+          "parts": [
+            {
+              "src": "kenneyBookClose",
+              "win": [
+                0,
+                0.9
+              ],
+              "filters": "highpass=f=120",
+              "pick": 1,
+              "maxDur": 0.8
+            },
+            {
+              "src": "bsb2799",
+              "win": [
+                10.5,
+                12.1
+              ],
+              "filters": "highpass=f=140",
+              "at": [
+                [
+                  0.2,
+                  1.5
+                ]
+              ]
+            }
+          ],
+          "crestDb": 15
+        }
+      ]
+    },
+    {
+      "id": "birds",
+      "type": "sprite",
+      "role": "白天的鸟（白头鹎、乌鸫）：按时辰载入",
+      "groups": [
+        {
+          "name": "bird.bulbul",
+          "parts": [
+            {
+              "src": "bulbul",
+              "win": [
+                0,
+                1.4
+              ],
+              "filters": "highpass=f=800",
+              "at": [
+                [
+                  0.02,
+                  1.35
+                ]
+              ]
+            },
+            {
+              "src": "bulbul",
+              "win": [
+                8.1,
+                9.7
+              ],
+              "filters": "highpass=f=800",
+              "at": [
+                [
+                  0.05,
+                  1.5
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bird.blackbird",
+          "parts": [
+            {
+              "src": "bsb3486",
+              "win": [
+                0,
+                5.2
+              ],
+              "filters": "highpass=f=300",
+              "at": [
+                [
+                  0,
+                  5.1
+                ]
+              ]
+            },
+            {
+              "src": "bsb3496",
+              "win": [
+                0,
+                3.7
+              ],
+              "filters": "highpass=f=300",
+              "at": [
+                [
+                  0,
+                  3.6
+                ]
+              ]
+            },
+            {
+              "src": "bsb3474",
+              "win": [
+                0,
+                3.5
+              ],
+              "filters": "highpass=f=300",
+              "at": [
+                [
+                  0,
+                  3.4
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "night-birds",
+      "type": "sprite",
+      "role": "猫头鹰（深夜）：替换合成的 owl",
+      "groups": [
+        {
+          "name": "bird.owl",
+          "parts": [
+            {
+              "src": "bsb1763",
+              "win": [
+                0,
+                7.6
+              ],
+              "filters": "highpass=f=200",
+              "at": [
+                [
+                  0.1,
+                  7.5
+                ]
+              ]
+            },
+            {
+              "src": "bsb1764",
+              "win": [
+                0,
+                7.6
+              ],
+              "filters": "highpass=f=200",
+              "at": [
+                [
+                  0.05,
+                  7.5
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cranes",
+      "type": "sprite",
+      "role": "鹤唳：黄昏天上偶尔一群（远的一条、近的两条）",
+      "groups": [
+        {
+          "name": "bird.crane",
+          "parts": [
+            {
+              "src": "grusgrus",
+              "win": [
+                0,
+                8.0
+              ],
+              "filters": "highpass=f=300,equalizer=f=4500:t=q:w=8:g=-18",
+              "at": [
+                [
+                  0.05,
+                  7.9
+                ]
+              ]
+            },
+            {
+              "src": "grusgrus",
+              "win": [
+                11.6,
+                15.1
+              ],
+              "filters": "highpass=f=300,equalizer=f=4500:t=q:w=8:g=-18",
+              "at": [
+                [
+                  0.1,
+                  3.4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bird.crane.far",
+          "parts": [
+            {
+              "src": "menar",
+              "win": [
+                0.2,
+                13.5
+              ],
+              "filters": "highpass=f=400,lowpass=f=5000",
+              "at": [
+                [
+                  0,
+                  13.2
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bells",
+      "type": "sprite",
+      "role": "风铃、小铃、磬（铜钵）、木鱼：给世界里的物件用（play() 的名字）",
+      "groups": [
+        {
+          "name": "chime",
+          "parts": [
+            {
+              "src": "koshi",
+              "win": [
+                17.95,
+                19.85
+              ],
+              "filters": "highpass=f=300",
+              "at": [
+                [
+                  0,
+                  1.85
+                ]
+              ],
+              "fadeOut": 0.7
+            },
+            {
+              "src": "koshi",
+              "win": [
+                20.74,
+                22.62
+              ],
+              "filters": "highpass=f=300",
+              "at": [
+                [
+                  0,
+                  1.85
+                ]
+              ],
+              "fadeOut": 0.7
+            },
+            {
+              "src": "koshi",
+              "win": [
+                24.46,
+                26.6
+              ],
+              "filters": "highpass=f=300",
+              "at": [
+                [
+                  0,
+                  2.1
+                ]
+              ],
+              "fadeOut": 0.8
+            },
+            {
+              "src": "koshi",
+              "win": [
+                44.65,
+                47.45
+              ],
+              "filters": "highpass=f=300",
+              "at": [
+                [
+                  0,
+                  2.75
+                ]
+              ],
+              "fadeOut": 1.0
+            },
+            {
+              "src": "koshi",
+              "win": [
+                51.18,
+                54.4
+              ],
+              "filters": "highpass=f=300",
+              "at": [
+                [
+                  0,
+                  3.15
+                ]
+              ],
+              "fadeOut": 1.2
+            }
+          ],
+          "eqClamp": 30
+        },
+        {
+          "name": "bell.small",
+          "parts": [
+            {
+              "src": "bsb2710",
+              "win": [
+                0.1,
+                2.6
+              ],
+              "filters": "highpass=f=300",
+              "at": [
+                [
+                  0,
+                  2.45
+                ]
+              ]
+            },
+            {
+              "src": "vcslHB1",
+              "win": [
+                0,
+                3.0
+              ],
+              "filters": "highpass=f=200",
+              "at": [
+                [
+                  0,
+                  2.9
+                ]
+              ]
+            },
+            {
+              "src": "vcslHB3",
+              "win": [
+                0,
+                2.2
+              ],
+              "filters": "highpass=f=200",
+              "at": [
+                [
+                  0,
+                  2.15
+                ]
+              ]
+            }
+          ],
+          "eqClamp": 30
+        },
+        {
+          "name": "bowl",
+          "parts": [
+            {
+              "src": "bsb1110",
+              "win": [
+                0,
+                8
+              ],
+              "filters": "highpass=f=60",
+              "at": [
+                [
+                  0.05,
+                  7.5
+                ]
+              ],
+              "fadeOut": 3
+            },
+            {
+              "src": "bsb2553",
+              "win": [
+                0,
+                7
+              ],
+              "filters": "highpass=f=60",
+              "at": [
+                [
+                  0,
+                  6.5
+                ]
+              ],
+              "fadeOut": 2.5
+            }
+          ]
+        },
+        {
+          "name": "muyu",
+          "parts": [
+            {
+              "src": "slitHi",
+              "win": [
+                0,
+                1.2
+              ],
+              "filters": "highpass=f=120",
+              "rate": 1.335,
+              "at": [
+                [
+                  0,
+                  0.85
+                ]
+              ]
+            },
+            {
+              "src": "slitHi",
+              "win": [
+                0,
+                1.2
+              ],
+              "filters": "highpass=f=120",
+              "rate": 1.498,
+              "at": [
+                [
+                  0,
+                  0.78
+                ]
+              ]
+            },
+            {
+              "src": "slitLo",
+              "win": [
+                0,
+                1.2
+              ],
+              "filters": "highpass=f=120",
+              "rate": 1.498,
+              "at": [
+                [
+                  0,
+                  0.8
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toll",
+      "type": "sprite",
+      "role": "晨钟（锣低通、降四个半音，垫在合成的钟下面）与暮鼓（太鼓）",
+      "groups": [
+        {
+          "name": "toll.bell",
+          "parts": [
+            {
+              "src": "gong",
+              "win": [
+                0,
+                34
+              ],
+              "filters": "lowpass=f=1500,lowpass=f=1800,highpass=f=35",
+              "rate": 0.7937,
+              "at": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "fadeOut": 9
+            }
+          ]
+        },
+        {
+          "name": "toll.drum",
+          "parts": [
+            {
+              "src": "taiko",
+              "win": [
+                0.25,
+                1.75
+              ],
+              "filters": "highpass=f=30",
+              "at": [
+                [
+                  0,
+                  1.45
+                ]
+              ],
+              "fadeOut": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

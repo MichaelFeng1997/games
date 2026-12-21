@@ -1,0 +1,294 @@
+/* 长卷：一卷横的绢，两头是轴。卷尾（左）是跋，卷首（右）是引首，中间是画心。
+   不随昼夜变色（它是一卷画，夜里打开也还是白天画的样子）。 */
+
+.lb-map {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  color: rgb(30 26 24);
+  --u: 0;
+  --silk: 228 214 178;
+}
+.lb-map.lb-open { display: block; }
+
+.lb-map-veil {
+  position: absolute;
+  inset: 0;
+  opacity: var(--u);
+  background:
+    radial-gradient(80% 75% at 50% 50%, rgb(34 28 22 / 0.34), rgb(24 20 16 / 0.58));
+}
+
+.lb-map-scroll {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  filter: drop-shadow(0 1.2vh 1.6vh rgb(20 14 8 / 0.35));
+}
+
+.lb-map-sheet {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  padding: 3.2vh 0;
+  /* 绢：底色 + 一点经纬 + 中间亮两头略旧 */
+  background:
+    repeating-linear-gradient(0deg, rgb(120 98 64 / 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(120 98 64 / 0.03) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, rgb(212 194 152), rgb(var(--silk)) 9%, rgb(232 219 185) 50%, rgb(var(--silk)) 91%, rgb(214 196 154));
+  /* 上下两道绫边 */
+  box-shadow:
+    inset 0 1.4vh 0 rgb(196 184 156),
+    inset 0 1.55vh 0 rgb(150 130 98 / 0.5),
+    inset 0 -1.4vh 0 rgb(196 184 156),
+    inset 0 -1.55vh 0 rgb(150 130 98 / 0.5);
+}
+
+/* 两根轴：深色木杆，两头的轴头露出一点 */
+.lb-map-roller {
+  position: absolute;
+  top: -1.6vh;
+  bottom: -1.6vh;
+  width: max(16px, 2.8vh);
+  border-radius: 0.6vh;
+  background:
+    linear-gradient(90deg, rgb(70 46 30), rgb(128 88 58) 30%, rgb(160 118 82) 45%, rgb(96 64 42) 75%, rgb(54 36 24));
+  box-shadow: 0 0.4vh 0.8vh rgb(0 0 0 / 0.3);
+}
+.lb-map-roller::before,
+.lb-map-roller::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  height: 1.6vh;
+  border-radius: 0.4vh;
+  background: linear-gradient(90deg, rgb(150 140 120), rgb(222 214 196) 45%, rgb(130 120 100));
+}
+.lb-map-roller::before { top: -1.2vh; }
+.lb-map-roller::after { bottom: -1.2vh; }
+.lb-map-roller-l { left: calc(-1 * max(16px, 2.8vh)); }
+.lb-map-roller-r { right: calc(-1 * max(16px, 2.8vh)); }
+
+/* 卷尾的跋：从右往左读——一句话、游了多久、五个方格 */
+.lb-map-colo {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.8vh;
+  width: 15vh;
+  padding: 3.4vh 2vh 0;
+  box-sizing: border-box;
+}
+.lb-map-line {
+  font: 2.15vh/1.5 var(--font-kai);
+  letter-spacing: 0.2em;
+  color: rgb(30 26 24 / 0.9);
+}
+.lb-map-time {
+  font: 1.7vh/1.5 var(--font-kai);
+  letter-spacing: 0.22em;
+  color: rgb(60 48 39 / 0.72);
+  margin-top: 4.5vh;
+}
+.lb-map-squares {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9vh;
+  margin-top: 4.8vh;
+}
+.lb-map-sq {
+  width: 1.7vh;
+  height: 1.7vh;
+  box-sizing: border-box;
+  border: 1px solid rgb(60 48 39 / 0.45);
+}
+.lb-map-sq.lb-on {
+  background: var(--c);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 0.25vh rgb(255 255 255 / 0.08);
+}
+
+/* 跋/引首与画心之间的接缝 */
+.lb-map-sep {
+  width: 1px;
+  margin: 0 0.2vh;
+  background: rgb(120 98 64 / 0.28);
+}
+
+.lb-map-paint {
+  position: relative;
+  overflow: hidden;
+}
+.lb-map-under,
+.lb-map-img,
+.lb-map-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lb-map-labels {
+  position: absolute;
+  inset: 0;
+}
+/* 墨稿：整个山谷不上颜料的样子，淡淡地铺在绢上；走过的地方由上面那层足色的盖住 */
+.lb-map-under {
+  opacity: 0.25;
+}
+
+/* 地名：小楷竖写，背后一层绢色的晕，压在颜色上也认得出 */
+.lb-map-name {
+  position: absolute;
+  font: 1.55vh/1.08 var(--font-kai);
+  letter-spacing: 0.08em;
+  color: rgb(34 28 24);
+  white-space: nowrap;
+  text-shadow:
+    0 0 0.25vh rgb(var(--silk)),
+    0 0 0.5vh rgb(var(--silk)),
+    0 0 0.9vh rgb(var(--silk) / 0.9);
+}
+.lb-map-dot {
+  position: absolute;
+  width: 0.42vh;
+  height: 0.42vh;
+  margin: -0.21vh 0 0 -0.21vh;
+  border-radius: 50%;
+  background: rgb(34 28 24 / 0.75);
+}
+
+/* 找到颜料的地方：颜料本色的印 */
+.lb-map-pig {
+  position: absolute;
+  width: 2.3vh;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  filter: drop-shadow(0 0 0.3vh rgb(var(--silk)));
+}
+
+/* 旅人：一个点，一道朝向 */
+.lb-map-me {
+  position: absolute;
+  width: 3.4vh;
+  height: 3.4vh;
+  margin: -1.7vh 0 0 -1.7vh;
+  transform: rotate(var(--rot, 0rad));
+}
+.lb-map-me-svg { width: 100%; height: 100%; overflow: visible; }
+.lb-map-me-dot {
+  fill: rgb(30 26 24);
+  stroke: rgb(var(--silk));
+  stroke-width: 2;
+  animation: lb-map-breathe 2.4s ease-in-out infinite;
+  transform-origin: 0 0;
+}
+.lb-map-me-dir { fill: rgb(30 26 24 / 0.8); }
+.lb-map-me.lb-red .lb-map-me-dot { fill: #ba392a; }
+.lb-map-me.lb-red .lb-map-me-dir { fill: rgb(186 57 42 / 0.85); }
+@keyframes lb-map-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+
+/* 卷首：引首两个大字 */
+.lb-map-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 11vh;
+  padding-top: 5vh;
+  gap: 2.4vh;
+  box-sizing: border-box;
+}
+.lb-map-title {
+  font: 5vh/1.1 var(--font-title);
+  letter-spacing: 0.3em;
+  color: rgb(30 26 24 / 0.92);
+}
+.lb-map-seal { width: 2.4vh; }
+
+.lb-map-foot {
+  position: absolute;
+  left: 50%;
+  bottom: 4.2vh;
+  transform: translateX(-50%);
+  font: 1.8vh/1 var(--font-kai);
+  letter-spacing: 0.3em;
+  color: rgb(236 225 196 / 0.8);
+  opacity: var(--u);
+}
+.lb-map-foot .lb-key { letter-spacing: 0.08em; margin-right: 0.4em; color: rgb(236 225 196 / 0.6); }
+
+/* 还没找到的颜料：一小点本色，像画稿上先点在那儿的色 */
+.lb-map-dab {
+  position: absolute;
+  width: 1.5vh;
+  height: 1.05vh;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+  border-radius: 58% 42% 55% 45% / 52% 60% 40% 48%;
+  background: radial-gradient(closest-side, var(--c) 0 52%, color-mix(in srgb, var(--c) 55%, transparent) 78%, transparent);
+  opacity: 0.9;
+}
+.lb-map-dab::after {
+  content: '';
+  position: absolute;
+  left: 58%;
+  top: -22%;
+  width: 46%;
+  height: 52%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 70%, transparent), transparent);
+}
+
+/* 坐过的地方：坐着的小人、一方小印、一句小字 */
+.lb-map-sitter {
+  position: absolute;
+  width: 1.5vh;
+  height: 1.55vh;
+  transform: translate(-50%, -92%);
+}
+.lb-map-sitter-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: rgb(30 26 24);
+  stroke: rgb(30 26 24);
+  stroke-width: 0;
+  filter: drop-shadow(0 0 0.2vh rgb(var(--silk)));
+}
+.lb-map-sitter-svg path[fill='none'] { stroke-width: 0.8; }
+.lb-map-seat-seal {
+  position: absolute;
+  width: 1.2vh;
+  transform: rotate(2deg);
+  filter: drop-shadow(0 0 0.2vh rgb(var(--silk)));
+}
+.lb-map-verse {
+  position: absolute;
+  font: 1.12vh/1.06 var(--font-kai);
+  letter-spacing: 0.06em;
+  color: rgb(34 28 24 / 0.82);
+  white-space: nowrap;
+  text-shadow: 0 0 0.25vh rgb(var(--silk)), 0 0 0.5vh rgb(var(--silk));
+}
+
+/* 小舟 */
+.lb-map-boat {
+  position: absolute;
+  width: 2.5vh;
+  height: 0.85vh;
+}
+.lb-map-boat-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: rgb(30 26 24 / 0.9);
+  stroke: rgb(30 26 24 / 0.9);
+  stroke-width: 0;
+  filter: drop-shadow(0 0 0.2vh rgb(var(--silk)));
+}
+.lb-map-boat-svg path[fill='none'] { stroke-width: 1.1; }
